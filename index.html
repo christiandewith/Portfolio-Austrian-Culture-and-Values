@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Semester in Dornbirn · Christian's Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">A Portfolio by Christian</p>
+      <h1>A Semester in <span class="accent">Dornbirn</span></h1>
+      <p class="subtitle">Austrian Culture &amp; Values, on foot and by train.</p>
+      <p class="journey-stats" aria-label="Journey statistics">
+        <span><strong>10</strong> places</span>
+        <span class="stat-dot" aria-hidden="true">&#10042;</span>
+        <span><strong>4</strong> countries</span>
+        <span class="stat-dot" aria-hidden="true">&#10042;</span>
+        <span><strong>1</strong> semester</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="map-wrap">
+    <div class="map-intro reveal">
+      <p>Click a pin to open a memory: what I did there and what it taught me about life in Austria.</p>
+    </div>
+
+    <div id="map-container" class="map-container" aria-label="Interactive map of Austria and neighboring countries">
+      <svg id="map" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" role="img">
+        <defs>
+          <filter id="paper-shadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="2" />
+            <feOffset dx="0" dy="1" result="offsetblur" />
+            <feComponentTransfer>
+              <feFuncA type="linear" slope="0.25" />
+            </feComponentTransfer>
+            <feMerge>
+              <feMergeNode />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <pattern id="paper-texture" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+            <rect width="100" height="100" fill="#f5ead3" />
+            <circle cx="20" cy="30" r="0.5" fill="#c9b88e" opacity="0.3" />
+            <circle cx="70" cy="15" r="0.4" fill="#c9b88e" opacity="0.25" />
+            <circle cx="45" cy="70" r="0.5" fill="#c9b88e" opacity="0.3" />
+            <circle cx="85" cy="85" r="0.3" fill="#c9b88e" opacity="0.2" />
+          </pattern>
+        </defs>
+        <rect class="map-bg" width="1200" height="800" fill="url(#paper-texture)" />
+        <g id="zoom-group">
+          <g id="countries"></g>
+          <g id="routes"></g>
+          <g id="labels"></g>
+          <g id="dots"></g>
+        </g>
+      </svg>
+
+      <div class="zoom-controls" aria-label="Map zoom controls">
+        <button id="zoom-in" aria-label="Zoom in">+</button>
+        <button id="zoom-out" aria-label="Zoom out">&minus;</button>
+        <button id="zoom-reset" aria-label="Back to Dornbirn" title="Back to Dornbirn">&#8634;</button>
+        <button id="zoom-all" aria-label="Show the whole journey" title="Show the whole journey">&#10530;</button>
+      </div>
+
+      <div class="compass" aria-hidden="true">
+        <svg viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="26" fill="none" stroke="#8b6f47" stroke-width="1.2" />
+          <path d="M30 8 L34 30 L30 26 L26 30 Z" fill="#c5482e" />
+          <path d="M30 52 L26 30 L30 34 L34 30 Z" fill="#3a2f20" opacity="0.6" />
+          <text x="30" y="6" text-anchor="middle" font-family="Playfair Display" font-size="8" fill="#3a2f20">N</text>
+        </svg>
+      </div>
+    </div>
+
+    <section class="daily-life">
+      <div class="daily-life-head reveal">
+        <h2>Notes from daily life</h2>
+        <p class="daily-intro">Some memories don't fit on a map. The best ones happened between the trips, on ordinary days in Dornbirn.</p>
+      </div>
+
+      <article class="daily-note reveal">
+        <figure class="polaroid daily-photo">
+          <img src="images/Kingsday.jpg" alt="Celebrating Dutch King's Day with international students in Austria" loading="lazy" />
+          <figcaption>27 April, orange in the Alps</figcaption>
+        </figure>
+        <div class="daily-text">
+          <h3>Koningsdag, 600 km from home</h3>
+          <p>On 27 April the Netherlands turns orange, and this year a small corner of Dornbirn did too. I celebrated Dutch King's Day with international students from across Europe: orange shirts, Dutch music and snacks, and a lot of explaining about what we were celebrating.</p>
+          <p class="daily-culture">I came to Austria to learn about Austrian culture and spent that day presenting my own. "Unity in diversity" made more sense to me afterwards. Explaining your traditions to outsiders teaches you what they mean.</p>
+        </div>
+      </article>
+
+      <article class="daily-note flip reveal">
+        <figure class="polaroid daily-photo">
+          <img src="images/River.jpg" alt="Swimming in the river in Dornbirn on a 30 degree day" loading="lazy" />
+          <figcaption>30&nbsp;°C, the river as a swimming pool</figcaption>
+        </figure>
+        <div class="daily-text">
+          <h3>Thirty degrees, one river</h3>
+          <p>Spring jumped to 30&nbsp;°C, so we did what the locals do: walked to the river in Dornbirn and got in. The water comes straight off the mountains, ice cold and clear. Within a week, swimming between lectures felt normal.</p>
+          <p class="daily-culture">Nature in Austria works as public space. Rivers, lakes and mountains stay open to everyone and clean enough to swim in. That afternoon said more about Austrian quality of life than the statistics from class did.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="compare reveal">
+      <h2>Two countries, one student</h2>
+      <p class="compare-intro">The seminar on European core values kept returning to one idea: Europeans share values and express them in their own way. Living in Austria as a Dutch student gave me a comparison to test that on, daily.</p>
+      <div class="compare-card">
+        <div class="compare-head">
+          <span>The Netherlands</span>
+          <span class="compare-vs" aria-hidden="true">vs</span>
+          <span>Austria</span>
+        </div>
+        <div class="compare-row">
+          <p class="compare-label">Landscape</p>
+          <div class="compare-cells">
+            <p>Flat enough to see the weather coming.</p>
+            <p>Vertical. The weather is already here.</p>
+          </div>
+        </div>
+        <div class="compare-row">
+          <p class="compare-label">Sundays</p>
+          <div class="compare-cells">
+            <p>Supermarkets open, city centre busy.</p>
+            <p>Shops closed. Family, hikes and rest.</p>
+          </div>
+        </div>
+        <div class="compare-row">
+          <p class="compare-label">Talking</p>
+          <div class="compare-cells">
+            <p>We say what we think, straight away.</p>
+            <p>Politeness first. Grüß Gott for strangers, titles for professors.</p>
+          </div>
+        </div>
+        <div class="compare-row">
+          <p class="compare-label">Lunch</p>
+          <div class="compare-cells">
+            <p>A sandwich at the desk.</p>
+            <p>A warm meal, with time to eat it.</p>
+          </div>
+        </div>
+        <div class="compare-row">
+          <p class="compare-label">Water</p>
+          <div class="compare-cells">
+            <p>We build dikes to keep it out.</p>
+            <p>It falls off the mountains, and you swim in it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about reveal">
+      <h2>About this portfolio</h2>
+      <p>In the spring of 2026 I spent a semester studying in Dornbirn, a small city in the Rhine valley of Vorarlberg, Austria's westernmost corner, where the Alps rise straight out of Lake Constance. The exchange became a lesson in slowness, precision and the quiet pride of Austrian life.</p>
+      <p>The seminars on Austrian facts and culture and on European culture and core values gave me words for what I saw on the road: Gemütlichkeit, regional pride, the Habsburg legacy, the everyday Europe of open borders. This map collects the places I went and what each one taught me.</p>
+    </section>
+
+    <section class="photo-wall reveal">
+      <h2>The photo wall</h2>
+      <p class="photo-wall-intro">All the photos from the semester on one wall. Click one to see it big.</p>
+      <div id="photo-wall-grid" class="photo-wall-grid"></div>
+    </section>
+
+    <section class="take-home reveal">
+      <h2>What I take home</h2>
+      <p class="take-home-intro">Besides the photos: habits and values I plan to keep.</p>
+      <ul class="tags">
+        <li class="tag">
+          <h3>Slow Sundays</h3>
+          <p>A day when the shops close turned out to be a gift. I want to keep one.</p>
+        </li>
+        <li class="tag">
+          <h3>Greeting strangers</h3>
+          <p>Grüß Gott costs nothing and changes the tone of a walk. I'm keeping it, in Dutch.</p>
+        </li>
+        <li class="tag">
+          <h3>A real lunch</h3>
+          <p>Warm food, at a table, with time. The desk sandwich lost.</p>
+        </li>
+        <li class="tag">
+          <h3>Europe up close</h3>
+          <p>Four countries in one semester without showing a passport once. I stopped taking that for granted.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <aside id="side-panel" class="side-panel" aria-hidden="true" role="dialog" aria-labelledby="panel-title">
+    <button class="panel-close" id="panel-close" aria-label="Close panel">&times;</button>
+    <div class="panel-scroll">
+      <p class="panel-eyebrow" id="panel-eyebrow">Vorarlberg, Austria</p>
+      <h2 id="panel-title">Place</h2>
+      <div class="panel-gallery" id="panel-gallery"></div>
+      <div class="panel-body">
+        <h3>What I did here</h3>
+        <p id="panel-description">Description coming soon.</p>
+        <h3 id="panel-culture-heading">What I learned about Austrian culture</h3>
+        <p id="panel-culture">Culture notes coming soon.</p>
+      </div>
+    </div>
+  </aside>
+  <div id="panel-overlay" class="panel-overlay" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <p>Made in Dornbirn. Christian, 2026.</p>
+  </footer>
+
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

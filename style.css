@@ -1,0 +1,928 @@
+/* =======================================================
+   A Semester in Dornbirn — Travel Journal Portfolio
+   Warm palette: cream paper, terracotta accents, forest greens
+   ======================================================= */
+
+:root {
+  --paper: #f4ead5;
+  --paper-deep: #ebdfc1;
+  --ink: #3a2f20;
+  --ink-soft: #6b5a43;
+  --border: #8b6f47;
+  --accent: #c5482e;        /* terracotta */
+  --accent-soft: #e0856a;
+  --austria: #d4a574;       /* warm wheat for Austria */
+  --country: #ead9b5;       /* other countries */
+  --country-edge: #b89868;
+  --water: #bcd4cf;         /* muted teal for lakes */
+  --water-edge: #8aa9a3;
+  --airmail-blue: #2e4a6b;  /* navy for airmail stripe */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper texture background */
+body {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(201, 184, 142, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(201, 184, 142, 0.12) 0%, transparent 50%),
+    linear-gradient(var(--paper), var(--paper));
+}
+
+/* Airmail-envelope stripe across the very top of the page */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent) 0 14px,
+    var(--paper) 14px 28px,
+    var(--airmail-blue) 28px 42px,
+    var(--paper) 42px 56px
+  );
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* ---------- HEADER ---------- */
+.site-header {
+  text-align: center;
+  padding: 70px 24px 34px;
+  border-bottom: 1px dashed rgba(139, 111, 71, 0.35);
+}
+
+.journey-stats {
+  margin: 22px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 14px;
+  font-family: "Caveat", cursive;
+  font-size: 1.35rem;
+  color: var(--ink-soft);
+}
+
+.journey-stats strong {
+  font-size: 1.6rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.journey-stats .stat-dot {
+  color: var(--border);
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.header-inner { max-width: 780px; margin: 0 auto; }
+
+.eyebrow {
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
+  color: var(--accent);
+  margin: 0 0 6px;
+  letter-spacing: 0.5px;
+}
+
+.site-header h1 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.1;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.site-header h1 .accent {
+  color: var(--accent);
+  font-style: italic;
+  position: relative;
+}
+
+.site-header h1 .accent::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -4px;
+  height: 6px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 6'><path d='M0,3 Q50,0 100,3 T200,3' stroke='%23c5482e' stroke-width='1.5' fill='none' opacity='0.55'/></svg>") center/contain no-repeat;
+}
+
+.subtitle {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* ---------- MAP AREA ---------- */
+.map-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+.map-intro {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 28px;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.map-container {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid rgba(139, 111, 71, 0.4);
+  border-radius: 4px;
+  box-shadow:
+    0 1px 2px rgba(58, 47, 32, 0.06),
+    0 12px 40px rgba(58, 47, 32, 0.10),
+    inset 0 0 0 6px var(--paper),
+    inset 0 0 0 7px rgba(139, 111, 71, 0.25);
+  overflow: hidden;
+  padding: 10px;
+}
+
+.map-container::before,
+.map-container::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(58, 47, 32, 0.15) 30%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+}
+.map-container::before { top: 8px; left: 8px; }
+.map-container::after { bottom: 8px; right: 8px; }
+
+#map {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: grab;
+  outline: none;
+}
+#map:focus,
+#map:focus-visible { outline: none; }
+
+.dot-group { outline: none; }
+.dot-group:focus,
+.dot-group:focus-visible { outline: none; }
+
+/* Country paths */
+.country {
+  fill: var(--country);
+  stroke: var(--country-edge);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition: fill 0.3s ease;
+}
+
+.country.austria {
+  fill: var(--austria);
+  stroke: #8b6f47;
+  stroke-width: 1.4;
+}
+
+/* The Netherlands gets a soft blue wash to mark it as home */
+.country.homeland {
+  fill: #ccd8e1;
+  stroke: #8aa0b5;
+}
+
+.country-label {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  fill: var(--ink-soft);
+  font-size: 18px;
+  pointer-events: none;
+  letter-spacing: 1px;
+}
+
+.country-label.austria {
+  fill: var(--ink);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+/* Dots / pins */
+.dot-group { cursor: pointer; }
+
+.dot-pulse {
+  fill: var(--accent);
+  opacity: 0.35;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pulse 2.2s ease-out infinite;
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  70%  { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.dot-core {
+  fill: var(--accent);
+  stroke: var(--paper);
+  stroke-width: 2;
+  transition: transform 0.2s ease, fill 0.2s ease;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.dot-group:hover .dot-core {
+  fill: #a33a24;
+  transform: scale(1.35);
+}
+
+/* Home pin and home route in airmail blue */
+.dot-group.home .dot-core { fill: var(--airmail-blue); }
+.dot-group.home .dot-pulse { fill: var(--airmail-blue); }
+.dot-group.home .dot-label { fill: var(--airmail-blue); }
+.dot-group.home:hover .dot-core { fill: #1f3550; }
+.route.home { stroke: var(--airmail-blue); }
+
+.dot-label {
+  font-family: "Caveat", cursive;
+  font-size: 20px;
+  fill: var(--ink);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper);
+}
+
+.dot-group:hover .dot-label,
+.dot-group.is-active .dot-label {
+  opacity: 1;
+}
+
+.dot-group.is-active .dot-core {
+  fill: var(--ink);
+  transform: scale(1.4);
+}
+
+/* Travel routes */
+.route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: 0;
+  stroke-linecap: round;
+  pointer-events: none;
+  transition: stroke-opacity 1.4s ease 0.5s;
+}
+.route.drawn { stroke-opacity: 0.5; }
+
+/* Zoom controls */
+.zoom-controls {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 4;
+}
+
+.zoom-controls button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(139, 111, 71, 0.4);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow:
+    0 1px 2px rgba(58, 47, 32, 0.08),
+    0 4px 12px rgba(58, 47, 32, 0.10);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.zoom-controls button:hover {
+  background: var(--paper-deep);
+  transform: translateY(-1px);
+}
+
+.zoom-controls button:active {
+  transform: translateY(0);
+}
+
+.zoom-controls button:last-child {
+  font-size: 1.2rem;
+}
+
+/* Map cursor */
+#map { cursor: grab; }
+#map.is-dragging { cursor: grabbing; }
+
+/* Compass */
+.compass {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* ---------- DAILY LIFE NOTES ---------- */
+.daily-life {
+  max-width: 980px;
+  margin: 80px auto 0;
+  padding: 0 24px;
+}
+
+.daily-life-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.daily-life-head h2 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.8rem;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.daily-intro {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.daily-note {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 40px;
+  align-items: center;
+  margin-top: 56px;
+}
+
+.daily-note.flip .daily-photo { order: 2; }
+
+.daily-photo {
+  max-width: 380px;
+  justify-self: center;
+  width: 100%;
+}
+
+.daily-text h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.daily-text p {
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.daily-culture {
+  font-style: italic;
+  color: var(--ink-soft) !important;
+  border-left: 3px solid var(--accent-soft);
+  padding-left: 14px;
+}
+
+/* Handwritten captions under polaroids */
+.polaroid figcaption {
+  font-family: "Caveat", cursive;
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+  text-align: center;
+  padding-top: 8px;
+}
+
+/* ---------- NL vs AUSTRIA ---------- */
+.compare {
+  max-width: 860px;
+  margin: 80px auto 0;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.compare h2 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.8rem;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.compare-intro {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 1.05rem;
+  max-width: 620px;
+  margin: 0 auto 32px;
+}
+
+.compare-card {
+  background: var(--paper);
+  border: 1px solid rgba(139, 111, 71, 0.4);
+  border-radius: 4px;
+  box-shadow:
+    0 1px 2px rgba(58, 47, 32, 0.06),
+    0 12px 40px rgba(58, 47, 32, 0.10),
+    inset 0 0 0 6px var(--paper),
+    inset 0 0 0 7px rgba(139, 111, 71, 0.25);
+  padding: 28px 28px 18px;
+  text-align: left;
+}
+
+.compare-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 16px;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink);
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(139, 111, 71, 0.4);
+}
+.compare-head span:last-child { text-align: right; }
+
+.compare-vs {
+  font-family: "Caveat", cursive;
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+.compare-row {
+  padding: 14px 0 4px;
+  border-bottom: 1px dotted rgba(139, 111, 71, 0.3);
+}
+.compare-row:last-child { border-bottom: none; }
+
+.compare-label {
+  font-family: "Caveat", cursive;
+  font-size: 1.25rem;
+  color: var(--accent);
+  text-align: center;
+  margin: 0 0 4px;
+}
+
+.compare-cells {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.compare-cells p {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.compare-cells p:last-child { text-align: right; }
+
+/* ---------- PHOTO WALL ---------- */
+.photo-wall {
+  max-width: 1100px;
+  margin: 80px auto 0;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.photo-wall h2 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.8rem;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.photo-wall-intro {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 1.05rem;
+  margin: 0 0 32px;
+}
+
+.photo-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 26px 20px;
+}
+
+.wall-photo {
+  position: relative;
+  margin: 0;
+  padding: 8px 8px 6px;
+  background: #fffdf6;
+  box-shadow:
+    0 1px 3px rgba(58, 47, 32, 0.12),
+    0 8px 20px rgba(58, 47, 32, 0.14);
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Tape strip pinning each photo to the wall */
+.wall-photo::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(214, 192, 140, 0.55);
+  border-left: 1px dashed rgba(139, 111, 71, 0.35);
+  border-right: 1px dashed rgba(139, 111, 71, 0.35);
+  z-index: 1;
+}
+
+.wall-photo:hover {
+  transform: rotate(0deg) scale(1.04);
+  box-shadow:
+    0 2px 5px rgba(58, 47, 32, 0.16),
+    0 14px 32px rgba(58, 47, 32, 0.22);
+  z-index: 2;
+}
+
+.wall-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+
+.wall-photo figcaption {
+  font-family: "Caveat", cursive;
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  text-align: center;
+  padding-top: 5px;
+}
+
+/* ---------- WHAT I TAKE HOME ---------- */
+.take-home {
+  max-width: 900px;
+  margin: 80px auto 0;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.take-home h2 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.8rem;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.take-home-intro {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 1.05rem;
+  margin: 0 0 32px;
+}
+
+.tags {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+/* Luggage-tag cards */
+.tag {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid rgba(139, 111, 71, 0.45);
+  border-radius: 6px;
+  padding: 20px 18px 16px 30px;
+  text-align: left;
+  box-shadow:
+    0 1px 3px rgba(58, 47, 32, 0.1),
+    0 8px 22px rgba(58, 47, 32, 0.12);
+  transform: rotate(-0.8deg);
+  transition: transform 0.3s ease;
+}
+.tag:nth-child(even) { transform: rotate(0.9deg); }
+.tag:hover { transform: rotate(0deg) translateY(-3px); }
+
+/* Punched hole with a ring, like a real tag */
+.tag::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 9px;
+  height: 9px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: var(--paper-deep);
+  box-shadow: inset 0 1px 2px rgba(58, 47, 32, 0.3), 0 0 0 3px rgba(139, 111, 71, 0.4);
+}
+
+.tag h3 {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+
+.tag p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+/* ---------- ABOUT ---------- */
+.about {
+  max-width: 720px;
+  margin: 60px auto 0;
+  text-align: center;
+}
+
+.about h2 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+
+.about p {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+/* ---------- SIDE PANEL ---------- */
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(480px, 100vw);
+  height: 100vh;
+  background: var(--paper);
+  border-left: 1px solid rgba(139, 111, 71, 0.3);
+  box-shadow: -12px 0 40px rgba(58, 47, 32, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  z-index: 100;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-panel.is-open { transform: translateX(0); }
+
+.panel-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(139, 111, 71, 0.4);
+  background: var(--paper);
+  border-radius: 50%;
+  font-size: 1.6rem;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1;
+  z-index: 3;
+  transition: background 0.2s, transform 0.2s;
+}
+.panel-close:hover { background: var(--paper-deep); transform: rotate(90deg); }
+
+.panel-scroll {
+  overflow-y: auto;
+  padding: 60px 36px 40px;
+  height: 100%;
+}
+
+.panel-eyebrow {
+  font-family: "Caveat", cursive;
+  color: var(--accent);
+  font-size: 1.3rem;
+  margin: 0 0 4px;
+}
+
+#panel-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 20px;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.panel-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Polaroid-style photo frames */
+.polaroid {
+  margin: 0;
+  background: #fffdf6;
+  padding: 8px 8px 16px;
+  box-shadow:
+    0 1px 3px rgba(58, 47, 32, 0.12),
+    0 8px 22px rgba(58, 47, 32, 0.16);
+  transform: rotate(-1.3deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.polaroid:nth-child(even) { transform: rotate(1.5deg); }
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow:
+    0 2px 5px rgba(58, 47, 32, 0.14),
+    0 14px 32px rgba(58, 47, 32, 0.2);
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+
+.panel-gallery.multi {
+  grid-template-columns: 1fr 1fr;
+}
+.panel-gallery.multi .polaroid:first-child {
+  grid-column: 1 / -1;
+}
+.panel-gallery.multi .polaroid:first-child img {
+  max-height: 260px;
+}
+.panel-gallery.multi .polaroid img {
+  max-height: 180px;
+}
+
+/* Note shown when a place has no photos yet */
+.panel-no-photos {
+  font-family: "Caveat", cursive;
+  font-size: 1.3rem;
+  color: var(--ink-soft);
+  text-align: center;
+  border: 1px dashed rgba(139, 111, 71, 0.5);
+  border-radius: 4px;
+  padding: 28px 16px;
+  margin: 0;
+}
+
+.panel-body h3 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--accent);
+  margin: 20px 0 6px;
+  border-bottom: 1px dotted rgba(139, 111, 71, 0.4);
+  padding-bottom: 4px;
+}
+
+.panel-body p {
+  color: var(--ink);
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(58, 47, 32, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 99;
+}
+.panel-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 15, 8, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  cursor: zoom-out;
+}
+.lightbox.is-open { opacity: 1; pointer-events: auto; }
+.lightbox img {
+  max-width: 92vw;
+  max-height: 92vh;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  text-align: center;
+  padding: 40px 24px 60px;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 0.95rem;
+  border-top: 1px dashed rgba(139, 111, 71, 0.35);
+  margin-top: 60px;
+}
+
+/* ---------- SCROLL REVEAL ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 700px) {
+  .site-header { padding: 44px 20px 24px; }
+  .site-header h1 { font-size: 2.2rem; }
+  .journey-stats { font-size: 1.1rem; gap: 10px; flex-wrap: wrap; }
+  .journey-stats strong { font-size: 1.3rem; }
+  .daily-life { margin-top: 56px; }
+  .daily-note {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 44px;
+  }
+  .daily-note.flip .daily-photo { order: 0; }
+  .daily-photo { max-width: 320px; }
+  .compare, .photo-wall, .take-home { margin-top: 56px; }
+  .compare-card { padding: 20px 16px 12px; }
+  .compare-cells { gap: 16px; }
+  .photo-wall-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; }
+  .tags { grid-template-columns: 1fr; }
+  .map-wrap { padding: 24px 12px 40px; }
+  .panel-scroll { padding: 56px 22px 32px; }
+  #panel-title { font-size: 2rem; }
+  .country-label { font-size: 14px; }
+  .country-label.austria { font-size: 18px; }
+  .dot-label { font-size: 16px; }
+  .compass { width: 44px; height: 44px; bottom: 14px; right: 14px; }
+}
